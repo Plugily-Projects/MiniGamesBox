@@ -1,3 +1,6 @@
+### 1.4.14 Release (23.12.2026)
+* Dependency updates and stability improvements
+
 ### Update Release (23.12.2026)
 * Changed XSeries version from 14.0.0 to 14.1.0
 * Changed FastBoard version from  to 2.2.2
