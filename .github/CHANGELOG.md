@@ -1,3 +1,6 @@
+### 1.4.17 Release (23.12.2026)
+* Dependency updates and stability improvements
+
 ### 1.4.16 Release (23.12.2026)
 * Dependency updates and stability improvements
 
