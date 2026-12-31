@@ -1,3 +1,6 @@
+### 1.4.18 Release (31.12.2026)
+* Changed FastBoard version from 2.2.2 to 2.2.3
+
 ### 1.4.17 Release (23.12.2026)
 * Dependency updates and stability improvements
 
