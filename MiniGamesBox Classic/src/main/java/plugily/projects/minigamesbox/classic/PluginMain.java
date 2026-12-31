@@ -277,9 +277,7 @@ public class PluginMain extends JavaPlugin implements IPluginMain {
   }
 
   private boolean validateIfPluginShouldStart() {
-    try {
-      Class.forName("org.spigotmc.SpigotConfig");
-    } catch(Exception e) {
+    if(!isSpigotFork()) {
       MiscUtils.sendLineBreaker(getName());
       messageUtils.thisVersionIsNotSupported();
       debugger.sendConsoleMsg(pluginMessagePrefix + "&cYour server software is not supported by " + getDescription().getName() + "!");
@@ -302,6 +300,22 @@ public class PluginMain extends JavaPlugin implements IPluginMain {
     }
     return true;
   }
+
+  private boolean isSpigotFork() {
+  try {
+    // Öffentliche Spigot-API (player.spigot(), Bungee-Chat-API etc.)
+    Class.forName("org.bukkit.entity.Player$Spigot");
+    return true;
+  } catch (ClassNotFoundException ignored) {
+  }
+  try {
+    // Fallback paper
+    Class.forName("io.papermc.paper.configuration.GlobalConfiguration");
+    return true;
+  } catch (ClassNotFoundException ignored) {
+    return false;
+  }
+}
 
   // "arena_selector", "leaderboards", "signs"
   private final ArrayList<String> fileNames = new ArrayList<>(Arrays.asList("internal/data", "internal/leaderboards_data", "arenas", "bungee", "rewards", "spectator", "stats", "permissions", "special_items", "mysql"));
